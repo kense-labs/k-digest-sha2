@@ -9,5 +9,6 @@ fn main() {
     var s2 = digest_sha2::sha256_init(); digest_sha2::sha256_update(s2, m120[..30]); digest_sha2::sha256_update(s2, m120[30..]);
     let raw2 = digest_sha2::sha256_final(s2); var hex2: u8[>..] = []; digest_sha2::hex_encode(raw2[..], hex2);
     assert(h1[..] == hex2[..]);
+    var s3 = digest_sha2::sha256_init(); var blk64: u8[64] = [0; 64]; digest_sha2::sha256_block(s3, blk64[..]); assert(s3.h[0] != 0x6a09e667);
     print("E2E OK");
 }
